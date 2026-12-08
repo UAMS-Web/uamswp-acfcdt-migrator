@@ -298,8 +298,6 @@ class Admin
                 // `esc_html()` converts an integer itself.
                 // @pest-mutate-ignore: RemoveStringCast
                 $progress = $status === 'complete' ? (string) $posts : $engine->posts_upto($i['cursor'] ?? 0).' / '.(isset($i['total']) ? Cast::int($i['total']) : '?');
-                // The cursor and total sit in `%d` slots, which convert to an integer themselves.
-                // @pest-mutate-ignore: RemoveIntegerCast
                 printf(
                     '<tr><td><code>%1$s</code></td><td>%2$s</td><td>%3$s</td><td>%4$s</td><td>%5$s</td><td>%6$s <a class="button button-small" href="%7$s">Download</a> <button class="button button-small button-link-delete" data-acfm-delete="snapshot" data-ref="%1$s">Delete</button></td></tr>',
                     esc_html($ref),
@@ -325,15 +323,11 @@ class Admin
             $rb_txt = $rb ? esc_html($rb['status'] ?? '') : '—';
             $actions = sprintf('<a class="button button-small" href="%s">Changes</a> ', esc_url(self::dl_url(['type' => 'changes', 'ref' => $ref])));
             if ($status !== 'complete') {
-                // The cursor, total and done count sit in `%d` slots, which convert to an integer themselves.
-                // @pest-mutate-ignore: RemoveIntegerCast
                 $actions .= sprintf('<button class="button button-small" data-acfm-resume="backfill" data-ref="%s" data-cursor="%d" data-total="%d" data-done="%d">Resume</button> ', esc_attr($ref), Cast::int($r['cursor'] ?? 0), Cast::int($r['total'] ?? 0), $engine->posts_upto($r['cursor'] ?? 0));
             }
             if (empty($r['dry'])) {
                 $actions .= sprintf('<a class="button button-small" href="%s">Backups</a> ', esc_url(self::dl_url(['type' => 'backups', 'ref' => $ref])));
                 if (! $rb || ($rb['status'] ?? null) !== 'complete') {
-                    // The cursor sits in a `%d` slot, which converts to an integer itself.
-                    // @pest-mutate-ignore: RemoveIntegerCast
                     $actions .= sprintf(
                         '<button class="button button-small" data-acfm-rollback="%1$s"%2$s>%3$s</button> ',
                         esc_attr($ref),
@@ -345,19 +339,18 @@ class Admin
             $actions .= sprintf('<button class="button button-small button-link-delete" data-acfm-delete="run" data-ref="%s">Delete</button>', esc_attr($ref));
             $notes = ($st['skipped'] ? ' ('.(int) $st['skipped'].' skipped)' : '').(! empty($st['invalid']) ? ' <strong style="color:#b32d2e">'.(int) $st['invalid'].' invalid — see Changes</strong>' : '');
             $mismatches = $st['write_mismatch'] ? '<strong style="color:#b32d2e">'.(int) $st['write_mismatch'].'</strong>' : '0';
-            // The counts sit in `%d` slots, which convert to an integer themselves.
-            // @pest-mutate-ignore: RemoveIntegerCast
+            // The counts sit in `%d` slots, which convert to an integer the same way an `(int)` cast does.
             printf(
                 '<tr><td><code>%s</code><br><small>%s</small></td><td>%s</td><td>%s</td><td>%d / %d</td><td>%d / %d / %d%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
                 esc_html($ref),
                 esc_html($r['started'] ?? ''),
                 empty($r['dry']) ? '<strong>REAL</strong>' : 'dry run',
                 esc_html($status),
-                (int) $st['posts'],
-                (int) $st['fields'],
-                (int) $st['fill'],
-                (int) $st['overwrite'],
-                (int) $st['clear'],
+                $st['posts'],
+                $st['fields'],
+                $st['fill'],
+                $st['overwrite'],
+                $st['clear'],
                 $notes,
                 $mismatches,
                 $rb_txt,
