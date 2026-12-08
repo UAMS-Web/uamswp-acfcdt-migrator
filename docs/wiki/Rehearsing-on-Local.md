@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 At the end of this walkthrough every value ACF Custom Database Tables serves on a local copy of the multisite is in postmeta, the plugin is deactivated, and a compare shows the site reading exactly what it read before. Rehearse at least twice before [Migrating production](Migrating-production.md).
 
 Every step happens in **Tools → ACFCDT Migration** on a site that has custom tables, except where it says Network Admin. The [Admin screens](Admin-screens.md) page describes each section. The same steps run from the command line with the [WP-CLI commands](WP-CLI-commands.md).

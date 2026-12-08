@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 Fields and columns in the provider and location data that the migration treats differently, and why.
 
 ## Orphaned columns

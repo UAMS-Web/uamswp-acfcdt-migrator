@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 A backfill never writes to the custom tables, so going back is always possible while the tables and the plugin are still there. Choose one of the two routes below.
 
 ## Reactivate the plugin and roll back the run

@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 The production migration repeats the rehearsal on the live network, inside an edit freeze, with one extra check first: that ACF Custom Database Tables is actually reading its tables. Rehearse at least twice on Local first ([Rehearsing on Local](Rehearsing-on-Local.md)).
 
 ## Before the window: make the plugin read its tables

@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 After a retention period (for example 90 days) with ACF Custom Database Tables deactivated and nothing found wrong, remove what the migration left behind. Each step below removes a way back, so keep the archives and the database backup.
 
 1. Remove the `store_acf_values_in_core_meta` filter and the `ACFCDT_JSON_DIR` define from `UAMSWP-Find-a-Doc/includes/class.fad-acf-functions.php`.

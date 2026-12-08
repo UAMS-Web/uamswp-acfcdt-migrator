@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 The `acfcdt-migrate` command runs the same engine as the [Admin screens](Admin-screens.md) and stores its results in the same `wp_acfcdt_migration` table, so command-line and wp-admin results can be mixed and compared. It is meant for a local install; production runs from wp-admin.
 
 Every data subcommand accepts `--network`, which runs it once per site that has custom tables, each in its own WP-CLI process (the plugin caches per-request state that is not site-aware).
