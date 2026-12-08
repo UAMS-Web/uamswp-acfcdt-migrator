@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 What a backfill run records for each field it looks at, and how to read the counts on a run. A run looks at every top-level ACF field of every provider and location post, reads the value twice, and compares the two after normalizing them:
 
 - **effective:** through ACF Custom Database Tables, what the site shows today.

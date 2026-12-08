@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 The plugin adds two screens. Both need `manage_network_options` on a multisite (a super admin), or `manage_options` on a single site. Nothing is added to the front end.
 
 ## Network Admin → Settings → ACFCDT Migration

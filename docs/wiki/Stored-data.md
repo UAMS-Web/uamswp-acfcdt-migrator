@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 All migration state lives in one network-wide table, `wp_acfcdt_migration`, created on first use. Keeping it in the database means the migration works on a host with no shell and no writable private directory, survives request timeouts, and makes every batch safe to repeat. The WP-CLI commands and the wp-admin screens read and write the same table.
 
 ## Columns

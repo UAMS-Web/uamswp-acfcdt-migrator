@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 - [A red warning says the plugin is NOT reading a table](#a-red-warning-says-the-plugin-is-not-reading-a-table)
 - [A dry run reports about 0 changes on a first run](#a-dry-run-reports-about-0-changes-on-a-first-run)
 - [A real run is refused](#a-real-run-is-refused)

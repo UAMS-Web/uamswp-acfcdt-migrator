@@ -1,5 +1,3 @@
-Written against v0.3.0.
-
 UAMSWP ACF Custom Database Tables Migrator is developed by UAMS Web Services in [UAMS-Web/uamswp-acfcdt-migrator](https://github.com/UAMS-Web/uamswp-acfcdt-migrator). The [README](https://github.com/UAMS-Web/uamswp-acfcdt-migrator#readme) covers running the tests, the code-quality tools and the credits.
 
 ## Report a problem
