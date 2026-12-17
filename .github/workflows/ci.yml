@@ -20,6 +20,9 @@ name: CI
 # ACF Extended, ACF Custom Database Tables) and runs `composer test:integration`. Where each plugin comes from is
 # decided in docs/DECISIONS.md (#76). A pull request from a fork gets no secrets, so the job reports success with
 # a notice on a fork run and does not fetch the licensed plugins; `CI` therefore still needs it on every run.
+# It runs twice, as a matrix: once on a single site and once on a multisite install (`WP_MULTISITE=1`,
+# wp-phpunit's own switch), because the plugin is network-enabled and branches on `is_multisite()` (#136). Its
+# checks report as `Integration (single site)` and `Integration (multisite)`; `CI` needs both through the one job id.
 #
 # What the plugin carries for the call, because the called jobs check out this repository:
 # `.github/actions/setup/action.yml`, the synced `.claude/skills` scripts, the Composer scripts `test:pint`,
@@ -64,10 +67,21 @@ jobs:
 
   # The Integration suite (PHPUnit 9.6 over wp-phpunit) against a real WordPress and the real plugin stack.
   integration:
-    name: Integration
+    name: Integration (${{ matrix.site }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      # Each leg reports on its own, so a multisite failure never hides the single-site result.
+      fail-fast: false
+      matrix:
+        include:
+          - site: single site
+            multisite: '0'
+          - site: multisite
+            multisite: '1'
     env:
+      # wp-phpunit boots a multisite install only when this is exactly `1`.
+      WP_MULTISITE: ${{ matrix.multisite }}
       WP_VERSION: '7.0.8'
       ACF_PRO_VERSION: '6.4.2'
       ACF_EXTENDED_VERSION: '0.9.2.6'
