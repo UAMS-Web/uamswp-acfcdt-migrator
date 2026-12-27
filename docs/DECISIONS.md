@@ -79,3 +79,39 @@ Every entry heading is `## YYYY-MM-DD`, a space, and a short title. Leave exactl
 **Residual.** The beta's terms are silent on private copies and on CI use. An `alternates` fingerprint accepts a whole second distribution, so a change to ACF's Composer package in one of those four files is accepted only if its fingerprint is added by hand. The private repository is retired when the author publishes a stable download of the same files: point the job there and keep the fingerprint check.
 
 **Companion.** [#63](https://github.com/UAMS-Web/uamswp-acfcdt-migrator/issues/63), [#76](https://github.com/UAMS-Web/uamswp-acfcdt-migrator/issues/76).
+
+## 2026-12-24 CI tests the plugin at its WordPress 6.8 and PHP 8.2 floors (#137)
+
+**Decision.** The plugin adopts the shared chain's `integration` and floor jobs, with `integration-floor-php` at 8.2 and `integration-floor-wordpress` at 6.8. The build is #150.
+
+**Why.** The plugin header declares both floors and no CI job runs the code at either. This is the shared design from UAMS-Web/uams-claude-skills#1286, in the shape `UAMS-Web/uams-enhanced-schema` runs as plain jobs.
+
+**Rejected.** A plain floor leg beside the plugin's own `integration` job: a second copy of what the chain now covers, kept only as the fallback if the ACF plugin stack cannot run in the chain. Floor lint only: it reads syntax, so a call newer than WordPress 6.8 or PHP 8.2 would pass CI.
+
+**Residual.** Whether the chain's WordPress download action can install the ACF Pro stack is not measured; the first step of #150 settles it.
+
+**Companion.** [#137](https://github.com/UAMS-Web/uamswp-acfcdt-migrator/issues/137).
+
+## 2026-12-24 The `mutate` script drops `--covered-only` (#138)
+
+**Decision.** `--covered-only` comes out of the `mutate` Composer script, after a full pass without it has been measured. The measurement is #149; if it reports uncovered mutants, one ticket per group follows.
+
+**Why.** With the flag, a line no test executes produces no mutant, so the weekly full pass cannot report uncovered code.
+
+**Rejected.** Keeping the flag: it hides uncovered code from the weekly pass.
+
+**Residual.** The uncovered count is unknown, so the first run without the flag may fail until coverage catches up.
+
+**Companion.** [#138](https://github.com/UAMS-Web/uamswp-acfcdt-migrator/issues/138).
+
+## 2026-12-24 CI switches on the `phpcs` and `guard` jobs (#139)
+
+**Decision.** The shared chain's `phpcs` job (WordPress security sniffs) and `guard` job (a tracked file that looks like a secret or personal data) are switched on. This is one decision for every public repository with an open ticket on these jobs. The builds are #147 (`phpcs`) and #148 (`guard`).
+
+**Why.** `phpcs` is the only check of the PHP for WordPress security issues, since CodeQL has no PHP support; it costs one configuration and a first-run baseline. `guard` is cheap and needs no repository change.
+
+**Rejected.** `guard` alone: leaves the PHP unchecked. Deciding ticket by ticket.
+
+**Residual.** The number of findings on the first `phpcs` run is unknown until #147 measures it.
+
+**Companion.** [#139](https://github.com/UAMS-Web/uamswp-acfcdt-migrator/issues/139).
