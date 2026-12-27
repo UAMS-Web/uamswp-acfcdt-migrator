@@ -6,8 +6,8 @@ Retires **ACF Custom Database Tables** (1.1.0-beta3) on the uamshealth.com multi
 
 **How it works:** for each post and each top-level ACF field, the tool reads the value two ways:
 
-- **through the plugin** — what the site shows today
-- **from postmeta with the plugin's hooks switched off** — what the site will show once the plugin is gone
+- **through the plugin**: what the site shows today
+- **from postmeta with the plugin's hooks switched off**: what the site will show once the plugin is gone
 
 Where the two differ, it backs up the field's postmeta rows, writes the plugin's value into postmeta through ACF, and reads it back to confirm the write. It never writes to the custom tables. It's idempotent: a second run reports 0 changes.
 
